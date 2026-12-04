@@ -1,42 +1,47 @@
 /*
   전역 디자인 규칙 (NF1103)
-  방향: 제품 사양표처럼 차분하고 정확하게. 바탕은 옅은 회청색, 포인트는 기판(PCB) 녹색 한 가지.
+  방향: 불을 끈 매장 진열대 위 제품 사양표. 바탕은 흑연색 단계, 포인트는 대기 표시등의 호박색 하나.
   화면 파일에서는 색·간격 값을 직접 쓰지 말고 아래 변수와 공통 클래스를 쓴다.
 */
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Asta+Sans:wght@300..800&display=swap');
 
 /* ---------------------------------------------------------------- 토큰 */
 :root {
-  /* 바탕과 면 */
-  --color-bg: #f3f5f7;
-  --color-surface: #ffffff;
-  --color-raised: #e9edf1;
-  --color-line: rgba(20, 26, 34, 0.1);
-  --color-line-strong: rgba(20, 26, 34, 0.18);
+  color-scheme: dark;
+
+  /* 면: 깊은 순서대로 */
+  --color-deep: #0c0c0e;     /* 네비게이션 */
+  --color-bg: #121214;       /* 페이지 바탕 */
+  --color-surface: #18181b;  /* 카드, 패널 */
+  --color-raised: #222226;   /* 입력칸, 선택된 행, 눈금 바탕 */
+  --color-line: rgba(236, 236, 240, 0.08);
+  --color-line-strong: rgba(236, 236, 240, 0.16);
 
   /* 글자: 본문, 보조, 흐린 메타 */
-  --color-text: #141a22;
-  --color-text-2: #48525f;
-  --color-text-muted: #66707d;
+  --color-text: #ececf0;
+  --color-text-2: #a6a6ae;
+  --color-text-muted: #85858e;
 
-  /* 포인트: 주요 버튼, 선택, 강조할 숫자 하나에만 쓴다 */
-  --color-accent: #0b6b4f;
-  --color-accent-hover: #095a42;
-  --color-accent-soft: #e2f0ea;
-  --color-on-accent: #ffffff;
-  --color-danger: #c8322f;
+  /* 포인트: 주요 버튼, 강조할 값 하나, 초점 표시에만 쓴다 */
+  --color-accent: #f0a63a;
+  --color-accent-hover: #f5b75c;
+  --color-accent-soft: rgba(240, 166, 58, 0.14);
+  --color-on-accent: #1c1305;
+  --color-danger: #f06a64;
+
+  /* 차트에서 강조하지 않는 값 */
+  --color-data: #4a4a52;
 
   /* 글꼴 */
-  --font-sans: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, 'Consolas', monospace;
+  --font-sans: 'Asta Sans', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
 
   /* 글자 크기 */
   --text-xs: 0.75rem;   /* 12 메타 */
   --text-sm: 0.875rem;  /* 14 보조 */
   --text-md: 1rem;      /* 16 본문 */
   --text-lg: 1.25rem;   /* 20 소제목 */
-  --text-xl: 1.75rem;   /* 28 화면 제목 */
-  --text-2xl: 3.5rem;   /* 56 메인 제목 */
+  --text-xl: 2rem;      /* 32 화면 제목 */
+  --text-2xl: 4rem;     /* 64 메인 제목 */
 
   /* 간격 (4px 단위) */
   --space-1: 4px;
@@ -50,15 +55,16 @@
   --space-12: 48px;
   --space-16: 64px;
   --space-20: 80px;
+  --space-24: 96px;
 
   /* 모서리 */
-  --radius-sm: 6px;   /* 태그 */
-  --radius-md: 8px;   /* 버튼, 입력칸 */
-  --radius-lg: 14px;  /* 카드, 패널 */
+  --radius-sm: 4px;   /* 태그 */
+  --radius-md: 8px;   /* 버튼, 입력칸, 행 */
+  --radius-lg: 16px;  /* 카드, 패널 */
 
-  --shadow-sm: 0 1px 2px rgba(20, 26, 34, 0.05);
+  --highlight: inset 0 1px 0 rgba(255, 255, 255, 0.06);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --nav-height: 60px;
+  --nav-height: 64px;
 }
 
 /* ---------------------------------------------------------------- 기본 */
@@ -74,17 +80,18 @@ body {
   color: var(--color-text);
   font-family: var(--font-sans);
   font-size: var(--text-md);
-  line-height: 1.6;
+  line-height: 1.65;
   word-break: keep-all;
   overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
 }
 
-h1, h2, h3, h4 { margin: 0; font-weight: 600; line-height: 1.3; }
+h1, h2, h3, h4 { margin: 0; font-weight: 500; line-height: 1.3; }
 p { margin: 0; }
 a { color: inherit; }
 img { max-width: 100%; display: block; }
 button, input, select, textarea { font: inherit; color: inherit; }
+::selection { background: var(--color-accent-soft); }
 
 :focus-visible {
   outline: 2px solid var(--color-accent);
@@ -94,22 +101,22 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .container {
   max-width: 1200px;
   margin: 0 auto;
-  padding: var(--space-8) var(--space-6) var(--space-20);
+  padding: var(--space-10) var(--space-6) var(--space-24);
 }
 
 /* ---------------------------------------------------------------- 화면 머리 */
 /* 사용: <header class="page-header"><h1 class="page-title">제품 목록</h1><p class="page-desc">…</p></header> */
-.page-header { margin-bottom: var(--space-8); }
-.page-title { font-size: var(--text-xl); font-weight: 600; letter-spacing: -0.01em; }
-.page-desc { margin-top: var(--space-2); color: var(--color-text-2); max-width: 40rem; }
+.page-header { margin-bottom: var(--space-10); }
+.page-title { font-size: var(--text-xl); font-weight: 500; letter-spacing: -0.02em; line-height: 1.2; }
+.page-desc { margin-top: var(--space-3); color: var(--color-text-2); max-width: 40rem; }
 
-.section { margin-top: var(--space-16); }
-.section-title { font-size: var(--text-lg); font-weight: 600; margin-bottom: var(--space-4); }
+.section { margin-top: var(--space-20); }
+.section-title { font-size: var(--text-lg); font-weight: 500; margin-bottom: var(--space-4); }
 
 /* 글자 역할 */
 .text-2 { color: var(--color-text-2); }
 .text-muted { color: var(--color-text-muted); font-size: var(--text-sm); }
-.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.num { font-variant-numeric: tabular-nums; }
 
 /* ---------------------------------------------------------------- 버튼 */
 /* 사용: <button class="btn btn-primary">저장</button>, RouterLink 에도 같은 클래스를 붙인다 */
@@ -122,38 +129,40 @@ button, input, select, textarea { font: inherit; color: inherit; }
   padding: 0 var(--space-5);
   border: 1px solid transparent;
   border-radius: var(--radius-md);
-  font-size: var(--text-sm);
+  font-size: 15px;
   font-weight: 500;
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
-  transition: background-color 150ms var(--ease), border-color 150ms var(--ease), transform 150ms var(--ease);
+  transition: background-color 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease), transform 150ms var(--ease);
 }
 .btn:active { transform: scale(0.98); }
-.btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
 
 .btn-primary { background: var(--color-accent); color: var(--color-on-accent); }
 .btn-primary:hover { background: var(--color-accent-hover); }
 
-.btn-secondary { background: var(--color-surface); border-color: var(--color-line-strong); color: var(--color-text); }
-.btn-secondary:hover { background: var(--color-raised); }
+.btn-secondary { background: var(--color-raised); border-color: var(--color-line); color: var(--color-text); box-shadow: var(--highlight); }
+.btn-secondary:hover { background: #2a2a2f; border-color: var(--color-line-strong); }
 
 .btn-ghost { background: transparent; color: var(--color-text-2); }
 .btn-ghost:hover { background: var(--color-raised); color: var(--color-text); }
 
-.btn-danger { background: var(--color-surface); border-color: var(--color-line-strong); color: var(--color-danger); }
-.btn-danger:hover { background: #fbeceb; }
+.btn-danger { background: transparent; border-color: var(--color-line-strong); color: var(--color-danger); }
+.btn-danger:hover { background: rgba(240, 106, 100, 0.1); }
 
-.btn-sm { min-height: 36px; padding: 0 var(--space-3); }
+.btn-sm { min-height: 36px; padding: 0 var(--space-3); font-size: var(--text-sm); }
 
 /* 글자 링크 */
 .link {
-  color: var(--color-accent);
+  color: var(--color-text);
   font-weight: 500;
-  text-decoration: none;
-  text-underline-offset: 3px;
+  text-decoration: underline;
+  text-decoration-color: var(--color-line-strong);
+  text-underline-offset: 4px;
+  transition: text-decoration-color 150ms var(--ease);
 }
-.link:hover { text-decoration: underline; }
+.link:hover { text-decoration-color: var(--color-accent); }
 
 /* ---------------------------------------------------------------- 카드 */
 /* 사용: <article class="card">…</article>, 누를 수 있으면 card-link 를 함께 붙인다 */
@@ -161,8 +170,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   background: var(--color-surface);
   border: 1px solid var(--color-line);
   border-radius: var(--radius-lg);
-  padding: var(--space-5);
-  box-shadow: var(--shadow-sm);
+  padding: var(--space-6);
 }
 .card-link {
   display: block;
@@ -170,7 +178,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   text-decoration: none;
   transition: border-color 150ms var(--ease), background-color 150ms var(--ease);
 }
-.card-link:hover { border-color: var(--color-line-strong); background: #fbfcfd; }
+.card-link:hover { border-color: var(--color-line-strong); background: #1c1c20; }
 
 .grid {
   display: grid;
@@ -182,7 +190,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .tag {
   display: inline-flex;
   align-items: center;
-  height: 24px;
+  height: 22px;
   padding: 0 var(--space-2);
   border-radius: var(--radius-sm);
   background: var(--color-raised);
@@ -192,8 +200,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
   white-space: nowrap;
 }
 
-/* 10칸 점수 눈금 (이 서비스의 표시 방식)
-   사용: <span class="meter" role="img" aria-label="성능 9.4점"><i v-for="n in 10" :key="n" :class="{ on: n <= Math.round(score) }"></i></span> */
+/* 10칸 점수 눈금: 오디오 장비의 레벨 미터처럼 켜진 칸으로 점수를 보여 준다 (이 서비스의 표시 방식)
+   사용: <span class="meter" role="img" aria-label="성능 9.4점"><i v-for="n in 10" :key="n" :class="{ on: n <= Math.round(score) }"></i></span>
+   강조할 한 곳에만 meter-accent 를 붙인다 */
 .meter { display: inline-flex; gap: 2px; vertical-align: middle; }
 .meter i { width: 4px; height: 12px; border-radius: 1px; background: var(--color-raised); }
 .meter i.on { background: var(--color-text-2); }
@@ -207,7 +216,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
      <p class="field-help">도움말</p> 또는 <p class="field-error">오류 내용</p>
    </div> */
 .field { display: flex; flex-direction: column; gap: var(--space-2); margin-bottom: var(--space-5); }
-.label { font-size: var(--text-sm); font-weight: 500; color: var(--color-text); }
+.label { font-size: var(--text-sm); font-weight: 500; color: var(--color-text-2); }
 
 .input,
 .select,
@@ -215,16 +224,20 @@ button, input, select, textarea { font: inherit; color: inherit; }
   width: 100%;
   min-height: 44px;
   padding: var(--space-2) var(--space-3);
-  background: var(--color-surface);
-  border: 1px solid var(--color-line-strong);
+  background: var(--color-raised);
+  border: 1px solid var(--color-line);
   border-radius: var(--radius-md);
   font-size: var(--text-md);
   transition: border-color 150ms var(--ease), box-shadow 150ms var(--ease);
 }
-.textarea { min-height: 160px; resize: vertical; line-height: 1.6; }
+.textarea { min-height: 160px; resize: vertical; line-height: 1.65; }
 .select { cursor: pointer; }
+.select option { background: var(--color-surface); }
 .input::placeholder,
 .textarea::placeholder { color: var(--color-text-muted); }
+.input:hover,
+.select:hover,
+.textarea:hover { border-color: var(--color-line-strong); }
 .input:focus,
 .select:focus,
 .textarea:focus {
@@ -248,10 +261,10 @@ button, input, select, textarea { font: inherit; color: inherit; }
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--space-3);
+  gap: var(--space-4);
   padding: var(--space-6);
   border: 1px dashed var(--color-line-strong);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-md);
   color: var(--color-text-2);
 }
 
@@ -275,8 +288,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 
 @media (max-width: 640px) {
-  :root { --text-xl: 1.5rem; --text-2xl: 2.25rem; }
+  :root { --text-xl: 1.625rem; --text-2xl: 2.5rem; }
   .container { padding: var(--space-6) var(--space-4) var(--space-16); }
+  .section { margin-top: var(--space-16); }
 }
 
 @media (prefers-reduced-motion: reduce) {
