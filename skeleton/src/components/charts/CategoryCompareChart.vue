@@ -7,11 +7,11 @@
     <div class="compare-grid">
       <figure>
         <figcaption class="label">제품 수 <span class="text-muted">(단위: 건)</span></figcaption>
-        <div class="canvas" :style="{ height }"><Bar :data="countData" :options="countOptions" /></div>
+        <div class="well chart-well"><div class="canvas" :style="{ height }"><Bar :data="countData" :options="countOptions" /></div></div>
       </figure>
       <figure>
         <figcaption class="label">가격 중앙값 <span class="text-muted">(단위: 원, 축은 만 원)</span></figcaption>
-        <div class="canvas" :style="{ height }"><Bar :data="priceData" :options="priceOptions" /></div>
+        <div class="well chart-well"><div class="canvas" :style="{ height }"><Bar :data="priceData" :options="priceOptions" /></div></div>
       </figure>
     </div>
   </div>
@@ -68,4 +68,6 @@ const priceOptions = horizontalBarOptions({
 figure { margin: 0; }
 figcaption { margin-bottom: var(--space-3); }
 .canvas { position: relative; }
+/* 측정창(main.css 의 .well) 안 여백: 차트 라이브러리가 축 글자 자리를 따로 잡으므로 네 변을 같게 둔다 */
+.chart-well { padding: var(--space-3); }
 </style>
