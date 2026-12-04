@@ -1,20 +1,36 @@
 <template>
   <section>
-    <p v-if="!item">항목을 찾을 수 없습니다. <RouterLink :to="{ name: 'ItemsList' }">목록으로</RouterLink></p>
+    <div v-if="!item" class="empty">
+      <p>주소의 번호({{ route.params.itemId }})에 해당하는 제품이 없어요</p>
+      <RouterLink :to="{ name: 'ItemsList' }" class="btn btn-secondary btn-sm">제품 목록으로 가기</RouterLink>
+    </div>
     <template v-else>
-      <h1>게시글 작성</h1>
-      <p class="todo">TODO [F1110] 참조할 항목의 정보를 카드 형태(components/items/ItemCard.vue)로 보여 준다.</p>
-      <p class="todo">
-        TODO [F1110] 게시글 입력 폼(components/posts/PostForm.vue)을 두고, 작성한 게시글을
-        'create-post' 이벤트로 App 에 전달해 저장한다.
-      </p>
+      <header class="page-header">
+        <h1 class="page-title">리뷰 쓰기</h1>
+        <p class="page-desc">아래 제품에 대한 리뷰를 남겨요.</p>
+      </header>
+
+      <div class="write-layout">
+        <aside class="ref">
+          <p class="label ref-label">리뷰할 제품</p>
+          <ItemCard :item="item" :to="{ name: 'ItemDetail', params: { itemId: item.id } }" />
+        </aside>
+
+        <div class="card">
+          <PostForm @submit="onSubmit">
+            <template #cancel>
+              <RouterLink :to="{ name: 'ItemDetail', params: { itemId: item.id } }" class="btn btn-ghost">취소</RouterLink>
+            </template>
+          </PostForm>
+        </div>
+      </div>
     </template>
   </section>
 </template>
 
 <script setup>
-import { computed } from 'vue'
-import { RouterLink, useRoute } from 'vue-router'
+import { computed, nextTick } from 'vue'
+import { RouterLink, useRoute, useRouter } from 'vue-router'
 import ItemCard from '@/components/items/ItemCard.vue'
 import PostForm from '@/components/posts/PostForm.vue'
 
@@ -25,9 +41,25 @@ const props = defineProps({
 })
 const emit = defineEmits(['create-post'])
 const route = useRoute()
+const router = useRouter()
 
-const item = computed(() => {
-  // TODO [F1110] props.items 에서 주소의 :itemId 에 해당하는 항목을 찾아 반환한다. (F1108 과 같은 방법)
-  return undefined
-})
+// :itemId 는 문자열, 항목 id 는 숫자다
+const item = computed(() => props.items.find((it) => String(it.id) === route.params.itemId))
+
+// PostForm 이 넘긴 { title, content } 에 제품 id 를 붙여 App 에 보낸다. 저장 후 방금 쓴 글로 이동한다
+async function onSubmit({ title, content }) {
+  const before = new Set(props.posts.map((p) => p.id))
+  emit('create-post', { itemId: item.value.id, title, content })
+  await nextTick()
+  const created = props.posts.find((p) => !before.has(p.id))
+  router.push(created ? { name: 'PostDetail', params: { postId: created.id } } : { name: 'PostsList' })
+}
 </script>
+
+<style scoped>
+.write-layout { display: grid; grid-template-columns: 300px 1fr; gap: var(--space-6); align-items: start; }
+.ref-label { margin-bottom: var(--space-3); }
+@media (max-width: 800px) {
+  .write-layout { grid-template-columns: 1fr; }
+}
+</style>
