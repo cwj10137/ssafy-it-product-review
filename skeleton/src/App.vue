@@ -96,7 +96,7 @@ function addComment({ postId, content }) {
 // 화면이 선언하지 않은 값은 내려 주지 않는다. (선언하지 않은 props 는 HTML 속성으로 붙는다)
 function viewProps(name) {
   if (name === 'ItemsList' || name === 'ItemDetail' || name === 'Insights') return { items: items.value }
-  if (name === 'PostsList') return { posts: posts.value }
+  if (name === 'PostsList') return { posts: posts.value, items: items.value }
   return { items: items.value, posts: posts.value }
 }
 </script>

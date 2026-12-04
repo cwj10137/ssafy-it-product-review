@@ -20,7 +20,13 @@
               <p class="post-preview text-2">{{ post.content }}</p>
             </div>
             <div class="post-meta text-muted">
-              <span class="tag">제품 {{ post.itemId }}</span>
+              <span class="item-ref">
+                <template v-if="itemById.get(post.itemId)">
+                  <span class="tag">{{ itemById.get(post.itemId).category }}</span>
+                  <span class="item-name text-2" :title="itemById.get(post.itemId).product_name">{{ itemById.get(post.itemId).product_name }}</span>
+                </template>
+                <span v-else class="tag">제품 {{ post.itemId }}</span>
+              </span>
               <span class="num">{{ fmtDay(post.createdAt) }}</span>
               <span class="num">댓글 {{ post.comments?.length ?? 0 }}</span>
             </div>
@@ -37,8 +43,14 @@ import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
 import { fmtDay, fmtNumber } from '@/utils/format'
 
-// App 이 내려 주는 게시글
-const props = defineProps({ posts: { type: Array, required: true } })
+// App 이 내려 주는 게시글과 항목 데이터
+const props = defineProps({
+  posts: { type: Array, required: true },
+  items: { type: Array, required: true },
+})
+
+// 게시글의 itemId 로 제품을 바로 찾기 위한 Map (1만 건을 글마다 find 하지 않는다)
+const itemById = computed(() => new Map(props.items.map((it) => [it.id, it])))
 
 // 최신 글이 위로
 const sorted = computed(() => [...props.posts].sort((a, b) => (b.createdAt > a.createdAt ? 1 : b.createdAt < a.createdAt ? -1 : b.id - a.id)))
@@ -58,7 +70,9 @@ const sorted = computed(() => [...props.posts].sort((a, b) => (b.createdAt > a.c
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
-.post-meta { display: flex; flex-direction: column; align-items: flex-end; gap: var(--space-1); flex-shrink: 0; }
+.post-meta { display: flex; flex-direction: column; align-items: flex-end; gap: var(--space-1); flex-shrink: 0; max-width: 45%; }
+.item-ref { display: inline-flex; align-items: center; gap: var(--space-2); min-width: 0; max-width: 100%; }
+.item-name { font-size: var(--text-sm); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 640px) {
   .post-row { flex-direction: column; gap: var(--space-3); }
   .post-meta { flex-direction: row; align-items: center; gap: var(--space-3); }
