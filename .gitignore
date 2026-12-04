@@ -1,0 +1,23 @@
+# ---- AI 작업팀 도구와 작업 기록 (내 컴퓨터 전용) ----
+ai-team/
+.claude/
+
+# ---- 마크다운 문서: 전부 제외하고 README.md만 올린다 ----
+*.md
+!README.md
+
+# ---- 추천: 올리면 안 되는 제공 자료 ----
+# 대외비 명세서 PDF
+*.pdf
+# 제공 데이터셋 원본 30종 (선택한 JSONL은 skeleton/public/data/ 에 복사해서 올린다)
+dataset/
+
+# ---- 공통 ----
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+Thumbs.db
