@@ -47,7 +47,7 @@ function isActive(link) {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: rgba(255, 255, 255, 0.94);
+  background: var(--color-deep);
   border-bottom: 1px solid var(--color-line);
 }
 
@@ -71,20 +71,12 @@ function isActive(link) {
   border-radius: var(--radius-sm);
 }
 
-/* 10칸 눈금을 줄인 표시: 높이가 다른 막대 네 개 */
-.brand-mark {
-  display: inline-flex;
-  align-items: flex-end;
-  gap: 2px;
-  height: 18px;
-}
-.brand-mark i { width: 4px; border-radius: 1px; background: var(--color-accent); }
-.brand-mark i:nth-child(1) { height: 7px; }
-.brand-mark i:nth-child(2) { height: 12px; }
-.brand-mark i:nth-child(3) { height: 18px; }
-.brand-mark i:nth-child(4) { height: 10px; background: var(--color-text-muted); }
+/* 10칸 점수 눈금을 줄인 표시: 네 칸 중 세 칸이 켜진 레벨 미터 */
+.brand-mark { display: inline-flex; gap: 2px; }
+.brand-mark i { width: 4px; height: 16px; border-radius: 1px; background: var(--color-accent); }
+.brand-mark i:nth-child(4) { background: var(--color-raised); }
 
-.brand-name { font-size: 15px; font-weight: 600; white-space: nowrap; }
+.brand-name { font-size: 16px; font-weight: 500; letter-spacing: -0.01em; white-space: nowrap; }
 
 .menu {
   display: flex;
@@ -108,8 +100,8 @@ function isActive(link) {
   white-space: nowrap;
   transition: background-color 150ms var(--ease), color 150ms var(--ease);
 }
-.menu-link:hover { background: var(--color-raised); color: var(--color-text); }
-.menu-link.active { background: var(--color-accent-soft); color: var(--color-accent); }
+.menu-link:hover { color: var(--color-text); }
+.menu-link.active { background: var(--color-raised); color: var(--color-text); box-shadow: var(--highlight); }
 
 /* 좁은 화면: 서비스 이름 아래로 메뉴를 내린다 */
 @media (max-width: 720px) {
@@ -120,8 +112,8 @@ function isActive(link) {
     gap: var(--space-2);
     padding: var(--space-3) var(--space-4) var(--space-2);
   }
-  .menu { justify-content: space-between; }
-  .menu li { flex: 1; }
-  .menu-link { justify-content: center; width: 100%; padding: 0 var(--space-1); }
+  .menu { justify-content: space-between; gap: 2px; }
+  .menu li { flex: 1 1 auto; }
+  .menu-link { justify-content: center; width: 100%; padding: 0 var(--space-2); font-size: 13px; }
 }
 </style>
