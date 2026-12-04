@@ -1,8 +1,290 @@
-/* 최소 공통 스타일 — 자유롭게 바꾸거나 지워도 된다 */
+/*
+  전역 디자인 규칙 (NF1103)
+  방향: 제품 사양표처럼 차분하고 정확하게. 바탕은 옅은 회청색, 포인트는 기판(PCB) 녹색 한 가지.
+  화면 파일에서는 색·간격 값을 직접 쓰지 말고 아래 변수와 공통 클래스를 쓴다.
+*/
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap');
 
-body { margin: 0; font-family: system-ui, sans-serif; }
-.container { max-width: 1100px; margin: 0 auto; padding: 16px; }
-.navbar { display: flex; gap: 16px; padding: 12px 16px; border-bottom: 1px solid #ddd; }
+/* ---------------------------------------------------------------- 토큰 */
+:root {
+  /* 바탕과 면 */
+  --color-bg: #f3f5f7;
+  --color-surface: #ffffff;
+  --color-raised: #e9edf1;
+  --color-line: rgba(20, 26, 34, 0.1);
+  --color-line-strong: rgba(20, 26, 34, 0.18);
 
-/* 화면의 TODO 안내 상자 — 구현하면서 지운다 */
-.todo { padding: 8px 12px; border: 1px dashed #999; color: #666; }
+  /* 글자: 본문, 보조, 흐린 메타 */
+  --color-text: #141a22;
+  --color-text-2: #48525f;
+  --color-text-muted: #66707d;
+
+  /* 포인트: 주요 버튼, 선택, 강조할 숫자 하나에만 쓴다 */
+  --color-accent: #0b6b4f;
+  --color-accent-hover: #095a42;
+  --color-accent-soft: #e2f0ea;
+  --color-on-accent: #ffffff;
+  --color-danger: #c8322f;
+
+  /* 글꼴 */
+  --font-sans: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'Consolas', monospace;
+
+  /* 글자 크기 */
+  --text-xs: 0.75rem;   /* 12 메타 */
+  --text-sm: 0.875rem;  /* 14 보조 */
+  --text-md: 1rem;      /* 16 본문 */
+  --text-lg: 1.25rem;   /* 20 소제목 */
+  --text-xl: 1.75rem;   /* 28 화면 제목 */
+  --text-2xl: 3.5rem;   /* 56 메인 제목 */
+
+  /* 간격 (4px 단위) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+
+  /* 모서리 */
+  --radius-sm: 6px;   /* 태그 */
+  --radius-md: 8px;   /* 버튼, 입력칸 */
+  --radius-lg: 14px;  /* 카드, 패널 */
+
+  --shadow-sm: 0 1px 2px rgba(20, 26, 34, 0.05);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --nav-height: 60px;
+}
+
+/* ---------------------------------------------------------------- 기본 */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--text-md);
+  line-height: 1.6;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 { margin: 0; font-weight: 600; line-height: 1.3; }
+p { margin: 0; }
+a { color: inherit; }
+img { max-width: 100%; display: block; }
+button, input, select, textarea { font: inherit; color: inherit; }
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-8) var(--space-6) var(--space-20);
+}
+
+/* ---------------------------------------------------------------- 화면 머리 */
+/* 사용: <header class="page-header"><h1 class="page-title">제품 목록</h1><p class="page-desc">…</p></header> */
+.page-header { margin-bottom: var(--space-8); }
+.page-title { font-size: var(--text-xl); font-weight: 600; letter-spacing: -0.01em; }
+.page-desc { margin-top: var(--space-2); color: var(--color-text-2); max-width: 40rem; }
+
+.section { margin-top: var(--space-16); }
+.section-title { font-size: var(--text-lg); font-weight: 600; margin-bottom: var(--space-4); }
+
+/* 글자 역할 */
+.text-2 { color: var(--color-text-2); }
+.text-muted { color: var(--color-text-muted); font-size: var(--text-sm); }
+.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+/* ---------------------------------------------------------------- 버튼 */
+/* 사용: <button class="btn btn-primary">저장</button>, RouterLink 에도 같은 클래스를 붙인다 */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 0 var(--space-5);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 150ms var(--ease), border-color 150ms var(--ease), transform 150ms var(--ease);
+}
+.btn:active { transform: scale(0.98); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+.btn-primary { background: var(--color-accent); color: var(--color-on-accent); }
+.btn-primary:hover { background: var(--color-accent-hover); }
+
+.btn-secondary { background: var(--color-surface); border-color: var(--color-line-strong); color: var(--color-text); }
+.btn-secondary:hover { background: var(--color-raised); }
+
+.btn-ghost { background: transparent; color: var(--color-text-2); }
+.btn-ghost:hover { background: var(--color-raised); color: var(--color-text); }
+
+.btn-danger { background: var(--color-surface); border-color: var(--color-line-strong); color: var(--color-danger); }
+.btn-danger:hover { background: #fbeceb; }
+
+.btn-sm { min-height: 36px; padding: 0 var(--space-3); }
+
+/* 글자 링크 */
+.link {
+  color: var(--color-accent);
+  font-weight: 500;
+  text-decoration: none;
+  text-underline-offset: 3px;
+}
+.link:hover { text-decoration: underline; }
+
+/* ---------------------------------------------------------------- 카드 */
+/* 사용: <article class="card">…</article>, 누를 수 있으면 card-link 를 함께 붙인다 */
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  box-shadow: var(--shadow-sm);
+}
+.card-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 150ms var(--ease), background-color 150ms var(--ease);
+}
+.card-link:hover { border-color: var(--color-line-strong); background: #fbfcfd; }
+
+.grid {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+}
+
+/* 분류 태그: 사용 <span class="tag">노트북</span> */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--color-raised);
+  color: var(--color-text-2);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* 10칸 점수 눈금 (이 서비스의 표시 방식)
+   사용: <span class="meter" role="img" aria-label="성능 9.4점"><i v-for="n in 10" :key="n" :class="{ on: n <= Math.round(score) }"></i></span> */
+.meter { display: inline-flex; gap: 2px; vertical-align: middle; }
+.meter i { width: 4px; height: 12px; border-radius: 1px; background: var(--color-raised); }
+.meter i.on { background: var(--color-text-2); }
+.meter-accent i.on { background: var(--color-accent); }
+
+/* ---------------------------------------------------------------- 폼 */
+/* 사용:
+   <div class="field">
+     <label class="label" for="title">제목</label>
+     <input id="title" class="input" />
+     <p class="field-help">도움말</p> 또는 <p class="field-error">오류 내용</p>
+   </div> */
+.field { display: flex; flex-direction: column; gap: var(--space-2); margin-bottom: var(--space-5); }
+.label { font-size: var(--text-sm); font-weight: 500; color: var(--color-text); }
+
+.input,
+.select,
+.textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-surface);
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-md);
+  font-size: var(--text-md);
+  transition: border-color 150ms var(--ease), box-shadow 150ms var(--ease);
+}
+.textarea { min-height: 160px; resize: vertical; line-height: 1.6; }
+.select { cursor: pointer; }
+.input::placeholder,
+.textarea::placeholder { color: var(--color-text-muted); }
+.input:focus,
+.select:focus,
+.textarea:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px var(--color-accent-soft);
+}
+.input[aria-invalid='true'],
+.textarea[aria-invalid='true'] { border-color: var(--color-danger); }
+
+.field-help { font-size: var(--text-sm); color: var(--color-text-muted); }
+.field-error { font-size: var(--text-sm); color: var(--color-danger); }
+
+/* 필터처럼 가로로 늘어놓는 폼 */
+.form-row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: flex-end; }
+.form-row .field { margin-bottom: 0; }
+
+/* ---------------------------------------------------------------- 빈 상태 */
+/* 사용: <div class="empty"><p>아직 리뷰가 없어요</p><RouterLink class="btn btn-secondary">…</RouterLink></div> */
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-6);
+  border: 1px dashed var(--color-line-strong);
+  border-radius: var(--radius-lg);
+  color: var(--color-text-2);
+}
+
+/* 화면 읽기 프로그램에만 읽히는 글자 */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* 화면의 TODO 안내 상자 — 각 담당자가 구현하면서 지운다 */
+.todo {
+  padding: var(--space-2) var(--space-3);
+  border: 1px dashed var(--color-line-strong);
+  border-radius: var(--radius-md);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+@media (max-width: 640px) {
+  :root { --text-xl: 1.5rem; --text-2xl: 2.25rem; }
+  .container { padding: var(--space-6) var(--space-4) var(--space-16); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
