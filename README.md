@@ -18,8 +18,8 @@ npm run dev
 ## 협업 규칙 (NF1101)
 
 ### branch 규칙
-- `main`: 항상 실행 가능한 상태를 유지합니다. 직접 commit하지 않고 GitLab MR로만 merge합니다.
-- 작업 branch는 최신 `main`에서 만들고, 이름은 `종류/작업명` 형식으로 짓습니다.
+- `master`: 항상 실행 가능한 상태를 유지합니다. 직접 commit하지 않고 GitLab MR로만 merge합니다.
+- 작업 branch는 최신 `master`에서 만들고, 이름은 `종류/작업명` 형식으로 짓습니다.
   - `chore/` 설정, `feature/` 기능, `docs/` 문서
 - **파일 하나는 한 사람만 수정합니다.** 다른 사람이 맡은 파일을 고쳐야 하면 직접 고치지 말고 담당자에게 요청합니다.
 
