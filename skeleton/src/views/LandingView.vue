@@ -29,12 +29,13 @@
           </dl>
         </div>
 
-        <figure class="chart card">
+        <figure class="chart card card-plain">
           <figcaption class="chart-head">
             <span class="chart-title">분류별 평균 가격</span>
             <span class="text-muted">가격이 높은 분류부터</span>
           </figcaption>
 
+          <div class="well">
           <template v-if="hasItems">
             <ol class="bars">
               <li v-for="(row, i) in categoryPrices" :key="row.category" class="bar-row" :class="{ lead: i === 0 }">
@@ -48,10 +49,12 @@
                 <span class="bar-value num">{{ fmtManwon(row.avg) }}</span>
               </li>
             </ol>
+            <!-- 눈금자: 25만 원마다 짧은 눈금, 100만 원마다 긴 눈금과 숫자 (점수의 10칸 눈금과 같은 표현) -->
             <div class="axis" aria-hidden="true">
               <span></span>
-              <span class="axis-ticks">
-                <span v-for="t in axisTicks" :key="t" class="num" :style="{ left: `${(t / axisMax) * 100}%` }">{{ t === 0 ? '0' : `${t / 10000}만` }}</span>
+              <span class="ruler">
+                <i v-for="t in rulerTicks" :key="t" :class="{ major: t % STEP === 0 }" :style="{ left: `${(t / axisMax) * 100}%` }"></i>
+                <span v-for="t in axisTicks" :key="`l${t}`" class="num" :style="{ left: `${(t / axisMax) * 100}%` }">{{ t === 0 ? '0' : `${t / 10000}만` }}</span>
               </span>
               <span></span>
             </div>
@@ -65,6 +68,12 @@
             </span>
             <p class="text-muted chart-wait">제품 데이터를 불러오면 분류별 평균 가격이 표시돼요</p>
           </div>
+          </div>
+
+          <p v-if="hasItems" class="chart-foot text-muted">
+            <span>제품 <span class="num">{{ fmtNumber(items.length) }}</span>개 기준</span>
+            <span>짧은 눈금 25만 원</span>
+          </p>
         </figure>
       </div>
     </section>
@@ -189,8 +198,9 @@ const categoryPrices = computed(() => {
 // 눈금: 가장 비싼 분류를 덮는 100만 원 단위
 const STEP = 1_000_000
 const axisMax = computed(() => Math.max(STEP, Math.ceil((categoryPrices.value[0]?.avg ?? 0) / STEP) * STEP))
-const axisSteps = computed(() => axisMax.value / STEP) // 스타일의 세로선 간격에도 쓴다
+const axisSteps = computed(() => axisMax.value / STEP)
 const axisTicks = computed(() => Array.from({ length: axisSteps.value + 1 }, (_, i) => i * STEP))
+const rulerTicks = computed(() => Array.from({ length: axisSteps.value * 4 + 1 }, (_, i) => (i * STEP) / 4))
 
 const paths = computed(() => [
   {
@@ -289,14 +299,14 @@ const itemName = (itemId) => itemNameById.value.get(String(itemId)) ?? ''
 .fact dd { margin: 0; font-size: 15px; }
 
 /* ---------------------------------------------------------------- 분류별 평균 가격 */
-.chart { margin: 0; padding: var(--space-6) var(--space-6) var(--space-5); }
+.chart { margin: 0; padding: var(--space-5); }
 
 .chart-head {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
   gap: var(--space-4);
-  margin-bottom: var(--space-5);
+  margin: var(--space-1) var(--space-1) var(--space-4);
 }
 .chart-title { font-size: 17px; font-weight: 500; }
 
@@ -321,14 +331,12 @@ const itemName = (itemId) => itemNameById.value.get(String(itemId)) ?? ''
 .bar-label { color: var(--color-text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: color 150ms var(--ease); }
 .bar-value { text-align: right; color: var(--color-text-muted); transition: color 150ms var(--ease); }
 
-/* 막대 뒤 100만 원 간격 세로선은 축 눈금과 같은 위치 */
+/* 세로 격자선 대신 아래 눈금자로 값을 읽는다 */
 .bar-track {
   position: relative;
   height: 100%;
   display: flex;
   align-items: center;
-  background-image: linear-gradient(to right, var(--color-line) 1px, transparent 1px);
-  background-size: calc(100% / v-bind(axisSteps)) 100%;
 }
 .bar-fill {
   display: block;
@@ -353,10 +361,20 @@ const itemName = (itemId) => itemNameById.value.get(String(itemId)) ?? ''
   to { transform: scaleX(1); }
 }
 
-.axis { height: 24px; margin-top: var(--space-1); font-size: var(--text-xs); color: var(--color-text-muted); }
-.axis-ticks { position: relative; height: 100%; }
-.axis-ticks span { position: absolute; top: 4px; transform: translateX(-50%); }
-.axis-ticks span:first-child { transform: none; }
+.axis { height: 32px; margin-top: var(--space-2); font-size: var(--text-xs); color: var(--color-text-muted); }
+.ruler { position: relative; height: 100%; border-top: 1px solid var(--color-line-strong); }
+.ruler i { position: absolute; top: 0; width: 1px; height: 5px; margin-left: -0.5px; background: var(--color-text-muted); opacity: 0.55; }
+.ruler i.major { height: 9px; opacity: 1; }
+.ruler span { position: absolute; top: 12px; transform: translateX(-50%); }
+.ruler span:first-of-type { transform: none; }
+
+.chart-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin: var(--space-3) var(--space-1) 0;
+  font-size: var(--text-xs);
+}
 
 /* 데이터 오기 전 자리 */
 .ghost { display: block; height: 8px; border-radius: 2px; background: var(--color-raised); }
@@ -441,7 +459,10 @@ a.row:hover { background: var(--color-raised); }
   .hero { padding-top: var(--space-2); }
   .hero-desc { font-size: var(--text-md); }
   .hero-actions .btn { flex: 1; }
-  .chart { padding: var(--space-4); }
+  .chart { padding: var(--space-3); }
+  .chart .well { padding: var(--space-3) var(--space-3) var(--space-1); }
+  /* 좁은 화면에서는 눈금 숫자를 하나 걸러 보여 준다 (눈금선은 그대로) */
+  .ruler span:nth-of-type(even) { display: none; }
   .bar-row,
   .axis { grid-template-columns: 72px minmax(0, 1fr) 64px; gap: var(--space-2); }
   .bar-row { font-size: 13px; }
