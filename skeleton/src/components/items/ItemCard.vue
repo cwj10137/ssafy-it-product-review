@@ -1,7 +1,7 @@
 <template>
   <component :is="to ? RouterLink : 'article'" :to="to" class="item-card card" :class="{ 'card-link': to }">
     <div class="item-meta">
-      <span class="tag">{{ item.category }}</span>
+      <span class="tag" :class="categoryTagClass(item.category)">{{ item.category }}</span>
       <span class="text-muted num">{{ fmtYear(item.release_year) }} 출시</span>
     </div>
 
@@ -37,6 +37,7 @@
 // 사용: <ItemCard :item="item" />                         카드만 보여 줄 때
 //       <ItemCard :item="item" :to="{ name: 'ItemDetail', params: { itemId: item.id } }" />  누르면 이동
 import { RouterLink } from 'vue-router'
+import { categoryTagClass } from '@/utils/categoryGroups'
 import { fmtPrice, fmtScore, fmtYear } from '@/utils/format'
 
 defineProps({

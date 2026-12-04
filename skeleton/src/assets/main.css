@@ -32,6 +32,13 @@
   /* 차트에서 강조하지 않는 값 */
   --color-data: #4a4a52;
 
+  /* 분류 태그의 묶음 색 (categoryGroups.js). 글자는 이 색, 바탕은 14% 투명도. 강조는 여전히 --color-accent 하나 */
+  --group-mobile: #7ea6d8;  /* 스마트폰, 태블릿, 웨어러블 */
+  --group-pc: #6fb5a9;      /* 노트북, PC 부품, PC 주변기기, 스토리지, 개발보드 */
+  --group-av: #d48fa0;      /* 카메라, 오디오, 드론 */
+  --group-life: #93bd7f;    /* 스마트홈, 가전제품, 네트워크 */
+  --group-play: #a99ad8;    /* 콘솔, 액세서리 */
+
   /* 글꼴 */
   --font-sans: 'Asta Sans', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
 
@@ -186,7 +193,20 @@ button, input, select, textarea { font: inherit; color: inherit; }
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
 }
 
-/* 분류 태그: 사용 <span class="tag">노트북</span> */
+/* 측정창: 카드 안에 한 단계 어두운 칸을 파서 차트를 계측기 화면처럼 담는다.
+   깊이는 빛이나 그림자가 아니라 바탕 밝기 세 단계(페이지 → 카드 → 측정창)로 만든다.
+   사용: <figure class="card card-plain"> ... <div class="well">차트</div> </figure>
+   card-plain 은 바깥 테두리를 지운 카드. 측정창이 있는 카드에만 쓴다 */
+.card-plain { border-color: transparent; }
+.well {
+  padding: var(--space-4) var(--space-4) var(--space-1);
+  border-radius: 10px; /* 카드 16 안쪽이라 한 단계 작게 */
+  background: var(--color-deep);
+  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(236, 236, 240, 0.04);
+}
+
+/* 분류 태그: 사용 <span class="tag">노트북</span>
+   분류 묶음 색을 입힐 때: <span class="tag" :class="categoryTagClass(item.category)">노트북</span> */
 .tag {
   display: inline-flex;
   align-items: center;
@@ -198,6 +218,16 @@ button, input, select, textarea { font: inherit; color: inherit; }
   font-size: var(--text-xs);
   font-weight: 500;
   white-space: nowrap;
+}
+.tag.group-mobile { --group: var(--group-mobile); }
+.tag.group-pc { --group: var(--group-pc); }
+.tag.group-av { --group: var(--group-av); }
+.tag.group-life { --group: var(--group-life); }
+.tag.group-play { --group: var(--group-play); }
+/* color-mix 를 못 쓰는 브라우저는 바탕만 회색으로 남고 글자색은 묶음 색이 된다 */
+.tag[class*='group-'] {
+  background: color-mix(in srgb, var(--group) 14%, transparent);
+  color: var(--group);
 }
 
 /* 10칸 점수 눈금: 오디오 장비의 레벨 미터처럼 켜진 칸으로 점수를 보여 준다 (이 서비스의 표시 방식)

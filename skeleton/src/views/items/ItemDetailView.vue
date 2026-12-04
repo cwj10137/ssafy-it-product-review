@@ -11,7 +11,7 @@
       <!-- 상세 정보 (F1108) -->
       <header class="detail-head">
         <div class="detail-tags">
-          <span class="tag">{{ item.category }}</span>
+          <span class="tag" :class="categoryTagClass(item.category)">{{ item.category }}</span>
           <span class="tag">{{ item.brand ?? '브랜드 확인 안 됨' }}</span>
         </div>
         <h1 class="detail-title">{{ item.product_name }}</h1>
@@ -94,6 +94,7 @@
 <script setup>
 import { computed } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
+import { categoryTagClass } from '@/utils/categoryGroups'
 import { fmtNumber, fmtPrice, fmtScore, fmtYear } from '@/utils/format'
 
 const props = defineProps({ items: { type: Array, required: true } })
