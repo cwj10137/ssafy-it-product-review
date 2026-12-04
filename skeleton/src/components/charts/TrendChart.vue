@@ -4,7 +4,7 @@
       <h2 class="chart-title">출시 연도별 평균 성능 점수</h2>
       <p class="text-muted">선은 평균 성능 점수, 막대는 그해 표본 수예요. 표본이 적은 해는 평균이 흔들릴 수 있어요.</p>
     </div>
-    <EChart :option="option" height="340px" />
+    <div class="well chart-well"><EChart :option="option" height="340px" /></div>
   </div>
 </template>
 
@@ -59,4 +59,6 @@ const option = computed(() => ({
 <style scoped>
 .chart-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-2); margin-bottom: var(--space-4); }
 .chart-title { font-size: var(--text-lg); }
+/* 측정창(main.css 의 .well) 안 여백 */
+.chart-well { padding: var(--space-3); }
 </style>

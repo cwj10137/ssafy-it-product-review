@@ -51,13 +51,13 @@
     </div>
 
     <template v-else>
-      <article class="card chart-card">
+      <article class="card card-plain chart-card">
         <CategoryCompareChart :items="filtered" :categories="summary.categories" :highlight="highlight" />
       </article>
-      <article class="card chart-card">
+      <article class="card card-plain chart-card">
         <RelationChart :items="filtered" :categories="summary.categories" :highlight="highlight" />
       </article>
-      <article class="card chart-card">
+      <article class="card card-plain chart-card">
         <TrendChart :items="filtered" :years="summary.years" />
       </article>
     </template>

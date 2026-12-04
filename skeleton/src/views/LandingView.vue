@@ -198,7 +198,7 @@ const categoryPrices = computed(() => {
 // 눈금: 가장 비싼 분류를 덮는 100만 원 단위
 const STEP = 1_000_000
 const axisMax = computed(() => Math.max(STEP, Math.ceil((categoryPrices.value[0]?.avg ?? 0) / STEP) * STEP))
-const axisSteps = computed(() => axisMax.value / STEP)
+const axisSteps = computed(() => axisMax.value / STEP) // 스타일의 세로선 간격에도 쓴다
 const axisTicks = computed(() => Array.from({ length: axisSteps.value + 1 }, (_, i) => i * STEP))
 const rulerTicks = computed(() => Array.from({ length: axisSteps.value * 4 + 1 }, (_, i) => (i * STEP) / 4))
 
@@ -331,12 +331,14 @@ const itemName = (itemId) => itemNameById.value.get(String(itemId)) ?? ''
 .bar-label { color: var(--color-text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: color 150ms var(--ease); }
 .bar-value { text-align: right; color: var(--color-text-muted); transition: color 150ms var(--ease); }
 
-/* 세로 격자선 대신 아래 눈금자로 값을 읽는다 */
+/* 막대 뒤 100만 원 간격 세로선은 아래 눈금자의 긴 눈금과 같은 위치 */
 .bar-track {
   position: relative;
   height: 100%;
   display: flex;
   align-items: center;
+  background-image: linear-gradient(to right, var(--color-line) 1px, transparent 1px);
+  background-size: calc(100% / v-bind(axisSteps)) 100%;
 }
 .bar-fill {
   display: block;

@@ -7,7 +7,7 @@
         <template v-if="corr != null">상관계수 {{ corr.toFixed(2) }}</template>
       </p>
     </div>
-    <EChart :option="option" height="400px" />
+    <div class="well chart-well"><EChart :option="option" height="400px" /></div>
 
     <h3 class="sub-title">분류별 평점 표본 수와 10.0 비율</h3>
     <p class="text-muted sub-desc">평균 평점을 비교하기 전에 만점이 얼마나 몰려 있는지 함께 봐요.</p>
@@ -103,6 +103,8 @@ const option = computed(() => {
 <style scoped>
 .chart-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-2); margin-bottom: var(--space-4); }
 .chart-title { font-size: var(--text-lg); }
+/* 측정창(main.css 의 .well) 안 여백 */
+.chart-well { padding: var(--space-3); }
 .sub-title { font-size: var(--text-md); margin-top: var(--space-8); }
 .sub-desc { margin: var(--space-1) 0 var(--space-4); }
 .table-wrap { overflow-x: auto; }
