@@ -88,14 +88,14 @@ Vue 3로 만든 서비스이다. IT 제품 10,000건을 둘러보고, 분류별�
 | 5 | `master` (바로 올림) | B | 3 | 분류별 비교, 관계·추이 차트, 대시보드 필터 |
 | 6 | `master` (바로 올림) | B | 3 | 리뷰 작성·목록·상세, 댓글 |
 | 6-1 | `master` (바로 올림) | B | 1 | 리뷰 목록에 제품 이름 표시 |
-| 7 | `docs/readme` | A | 6 | README와 실행 화면 |
+| 7 | `docs/readme` | A | 10 | README, 실행 화면, 협업 기록과 회고 |
 | 8 | `feature/chart-surface` | A | 2 | 분류 태그 묶음 색, 메인 차트 측정창과 눈금자 |
 | 9 | `feature/dashboard-surface` | A | 2 | 대시보드 차트 측정창, 메인 차트 세로선 복원 |
 | 10 | `feature/post-tags` | A | 1 | 리뷰 목록 분류 태그에 묶음 색 적용 |
 
 ### GitLab commit 기록
 
-GitLab Commits 화면은 최신 commit부터 보여 준다. 맨 위 네 개(fix, F1112, F1111, F1110)는 B가 `master`에 바로 올린 기록이다. 아래에는 A의 `feature/items-ui` merge와 B가 `master`에 바로 올린 대시보드 작업(F1113~F1115)이 보인다.
+GitLab Commits 화면은 최신 commit부터 보여 준다. 맨 위쪽은 A가 디자인을 정리한 `feature/chart-surface`, `feature/dashboard-surface`, `feature/post-tags`를 MR로 합친 기록이다. 그 아래 fix와 F1110~F1112는 B가 `master`에 바로 올린 commit이고, 이어서 A의 `feature/items-ui` merge, B의 대시보드 작업(F1113~F1115), `feature/data-state`와 `feature/landing-ui` merge, 처음 설정 commit 순으로 내려간다.
 
 ![GitLab commit 기록](docs/images/08-gitlab-commits.png)
 
