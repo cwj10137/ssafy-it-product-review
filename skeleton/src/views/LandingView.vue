@@ -97,7 +97,7 @@
               <span class="top-main">
                 <span class="top-name">{{ item.product_name }}</span>
                 <span class="top-sub">
-                  <span class="tag">{{ item.category }}</span>
+                  <span class="tag" :class="categoryTagClass(item.category)">{{ item.category }}</span>
                   <span class="num text-muted">{{ fmtWon(item.price_krw) }}</span>
                 </span>
               </span>
@@ -140,6 +140,7 @@
 <script setup>
 import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
+import { categoryTagClass } from '@/utils/categoryGroups'
 import { fmtNumber } from '@/utils/format'
 
 // App 이 내려 주는 상태
