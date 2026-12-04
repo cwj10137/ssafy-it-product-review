@@ -22,7 +22,7 @@
             <div class="post-meta text-muted">
               <span class="item-ref">
                 <template v-if="itemById.get(post.itemId)">
-                  <span class="tag">{{ itemById.get(post.itemId).category }}</span>
+                  <span class="tag" :class="categoryTagClass(itemById.get(post.itemId).category)">{{ itemById.get(post.itemId).category }}</span>
                   <span class="item-name text-2" :title="itemById.get(post.itemId).product_name">{{ itemById.get(post.itemId).product_name }}</span>
                 </template>
                 <span v-else class="tag">제품 {{ post.itemId }}</span>
@@ -42,6 +42,7 @@
 import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
 import { fmtDay, fmtNumber } from '@/utils/format'
+import { categoryTagClass } from '@/utils/categoryGroups'
 
 // App 이 내려 주는 게시글과 항목 데이터
 const props = defineProps({
