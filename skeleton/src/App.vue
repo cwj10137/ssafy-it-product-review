@@ -63,12 +63,33 @@ const STORAGE_KEY = '11-pjt.posts'
 const posts = ref(JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '[]'))
 watch(posts, (v) => localStorage.setItem(STORAGE_KEY, JSON.stringify(v)), { deep: true })
 
-function createPost(post) {
-  // TODO [F1110] PostWriteView 가 보낸 게시글(post)을 posts 에 추가한다.
+// 게시글: { id, itemId, title, content, createdAt, comments: [] }
+// 댓글  : { id, content, createdAt }
+// id 는 숫자로 저장한다. 주소의 :postId 는 문자열이므로 화면에서 String(post.id) 로 비교한다.
+const nextId = (list) => list.reduce((max, x) => Math.max(max, Number(x.id) || 0), 0) + 1
+
+// PostWriteView 는 { itemId, title, content } 를 보낸다. id·작성 시각·댓글 배열은 App 이 붙인다.
+function createPost({ itemId, title, content }) {
+  const post = {
+    id: nextId(posts.value),
+    itemId: Number(itemId),
+    title: title.trim(),
+    content: content.trim(),
+    createdAt: new Date().toISOString(),
+    comments: [],
+  }
+  posts.value.push(post)
+  return post
 }
 
 function addComment({ postId, content }) {
-  // TODO [F1112] postId 게시글의 comments 에 댓글을 추가한다.
+  const post = posts.value.find((p) => String(p.id) === String(postId))
+  if (!post) return
+  post.comments.push({
+    id: nextId(post.comments),
+    content: content.trim(),
+    createdAt: new Date().toISOString(),
+  })
 }
 
 // ---------------------------------------------------------------- View 별로 내려 줄 props
