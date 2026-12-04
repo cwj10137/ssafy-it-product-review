@@ -25,18 +25,29 @@ import { RouterView } from 'vue-router'
 import axios from 'axios'
 import NavBar from '@/components/NavBar.vue'
 import LoadingSpinner from '@/components/common/LoadingSpinner.vue'
-import { parseJsonl, preprocess } from '@/utils/preprocess'
+import { parseJsonl, preprocess, summarize } from '@/utils/preprocess'
 
 // ---------------------------------------------------------------- 항목 데이터
 const items = shallowRef([]) // 약 10,000건은 바뀌지 않으므로 깊은 반응형이 필요 없다
 const status = ref('idle') // idle | loading | ready | error
 const error = ref('')
+const DATA_URL = `${import.meta.env.BASE_URL}data/technology_it.jsonl`
 
 async function load() {
   status.value = 'loading'
   try {
-    // TODO [F1102] public/data/ 에 둔 JSONL 파일을 Axios 로 받아 parseJsonl → preprocess 를 거쳐 items 에 담는다.
-    //   힌트: public/ 의 파일은 `${import.meta.env.BASE_URL}data/파일이름.jsonl` 로 요청한다.
+    // JSONL 은 JSON 배열이 아니므로 문자열 그대로 받아 줄 단위로 파싱한다
+    const { data } = await axios.get(DATA_URL, { responseType: 'text', transformResponse: (d) => d })
+    const errors = []
+    const rows = parseJsonl(data, errors)
+    const result = preprocess(rows, errors)
+    const lineCount = data.split(/\r?\n/).filter((l) => l.trim() !== '').length
+    const report = summarize(lineCount, result, errors)
+    console.info(
+      `[preprocess] 원본 ${report.sourceLines}줄 → 항목 ${report.items}건 (건너뜀 ${report.skipped}건, 미확인 브랜드 ${report.brandNull}건)`,
+    )
+    if (errors.length) console.warn('[preprocess] 건너뛴 줄', errors)
+    items.value = result
     status.value = 'ready'
   } catch (e) {
     error.value = e.message
@@ -52,12 +63,33 @@ const STORAGE_KEY = '11-pjt.posts'
 const posts = ref(JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '[]'))
 watch(posts, (v) => localStorage.setItem(STORAGE_KEY, JSON.stringify(v)), { deep: true })
 
-function createPost(post) {
-  // TODO [F1110] PostWriteView 가 보낸 게시글(post)을 posts 에 추가한다.
+// 게시글: { id, itemId, title, content, createdAt, comments: [] }
+// 댓글  : { id, content, createdAt }
+// id 는 숫자로 저장한다. 주소의 :postId 는 문자열이므로 화면에서 String(post.id) 로 비교한다.
+const nextId = (list) => list.reduce((max, x) => Math.max(max, Number(x.id) || 0), 0) + 1
+
+// PostWriteView 는 { itemId, title, content } 를 보낸다. id·작성 시각·댓글 배열은 App 이 붙인다.
+function createPost({ itemId, title, content }) {
+  const post = {
+    id: nextId(posts.value),
+    itemId: Number(itemId),
+    title: title.trim(),
+    content: content.trim(),
+    createdAt: new Date().toISOString(),
+    comments: [],
+  }
+  posts.value.push(post)
+  return post
 }
 
 function addComment({ postId, content }) {
-  // TODO [F1112] postId 게시글의 comments 에 댓글을 추가한다.
+  const post = posts.value.find((p) => String(p.id) === String(postId))
+  if (!post) return
+  post.comments.push({
+    id: nextId(post.comments),
+    content: content.trim(),
+    createdAt: new Date().toISOString(),
+  })
 }
 
 // ---------------------------------------------------------------- View 별로 내려 줄 props
