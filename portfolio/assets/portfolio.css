@@ -145,3 +145,8 @@ h3 { margin: 0; font-size: 20px; font-weight: 500; }
   .diagram { overflow-x: auto; }
   .diagram img { min-width: 640px; }
 }
+
+/* 한글 줄바꿈: 단어 중간에서 끊지 않고, 긴 글은 양쪽 맞춤으로 오른쪽 끝을 가지런히 */
+body { word-break: keep-all; overflow-wrap: break-word; line-break: strict; }
+.body, .dec-text dd { text-align: justify; text-justify: inter-word; text-wrap: pretty; }
+.role li, .troubles p { text-wrap: pretty; }
