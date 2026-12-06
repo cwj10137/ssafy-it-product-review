@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 260" role="img" aria-label="IT 제품 분류 16개를 나눈 다섯 묶음" font-family="'Asta Sans', 'Pretendard', sans-serif">
+  <rect x="0" y="0" width="960" height="260" rx="12" fill="#121214"/>
+  <g fill="#18181b" stroke="#ececf0" stroke-opacity="0.1" stroke-width="1">
+    <rect x="20" y="22" width="280" height="100" rx="10"/>
+    <rect x="316" y="22" width="624" height="100" rx="10"/>
+    <rect x="20" y="138" width="280" height="100" rx="10"/>
+    <rect x="316" y="138" width="340" height="100" rx="10"/>
+    <rect x="672" y="138" width="268" height="100" rx="10"/>
+  </g>
+  <g fill="#ececf0" font-size="16" font-weight="500">
+    <text x="36" y="52">모바일</text>
+    <text x="332" y="52">PC</text>
+    <text x="36" y="168">영상·음향</text>
+    <text x="332" y="168">생활</text>
+    <text x="688" y="168">놀이</text>
+  </g>
+  <g font-size="14" font-weight="400" text-anchor="middle">
+    <g fill="#7ea6d8">
+      <g fill-opacity="0.14">
+        <rect x="36" y="68" width="76" height="32" rx="8"/>
+        <rect x="120" y="68" width="68" height="32" rx="8"/>
+        <rect x="196" y="68" width="88" height="32" rx="8"/>
+      </g>
+      <text x="74" y="89">스마트폰</text>
+      <text x="154" y="89">태블릿</text>
+      <text x="240" y="89">웨어러블</text>
+    </g>
+    <g fill="#6fb5a9">
+      <g fill-opacity="0.14">
+        <rect x="332" y="68" width="80" height="32" rx="8"/>
+        <rect x="420" y="68" width="84" height="32" rx="8"/>
+        <rect x="512" y="68" width="108" height="32" rx="8"/>
+        <rect x="628" y="68" width="88" height="32" rx="8"/>
+        <rect x="724" y="68" width="88" height="32" rx="8"/>
+      </g>
+      <text x="372" y="89">노트북</text>
+      <text x="462" y="89">PC 부품</text>
+      <text x="566" y="89">PC 주변기기</text>
+      <text x="672" y="89">스토리지</text>
+      <text x="768" y="89">개발보드</text>
+    </g>
+    <g fill="#d48fa0">
+      <g fill-opacity="0.14">
+        <rect x="36" y="184" width="76" height="32" rx="8"/>
+        <rect x="120" y="184" width="76" height="32" rx="8"/>
+        <rect x="204" y="184" width="64" height="32" rx="8"/>
+      </g>
+      <text x="74" y="205">카메라</text>
+      <text x="158" y="205">오디오</text>
+      <text x="236" y="205">드론</text>
+    </g>
+    <g fill="#93bd7f">
+      <g fill-opacity="0.14">
+        <rect x="332" y="184" width="92" height="32" rx="8"/>
+        <rect x="432" y="184" width="92" height="32" rx="8"/>
+        <rect x="532" y="184" width="92" height="32" rx="8"/>
+      </g>
+      <text x="378" y="205">스마트홈</text>
+      <text x="478" y="205">가전제품</text>
+      <text x="578" y="205">네트워크</text>
+    </g>
+    <g fill="#a99ad8">
+      <g fill-opacity="0.14">
+        <rect x="688" y="184" width="64" height="32" rx="8"/>
+        <rect x="760" y="184" width="92" height="32" rx="8"/>
+      </g>
+      <text x="720" y="205">콘솔</text>
+      <text x="806" y="205">액세서리</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>천원정 포트폴리오 · IT 제품 분석과 리뷰 커뮤니티</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Asta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/portfolio.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="me" href="#">천원정</a>
+    <nav aria-label="목차">
+      <a href="#overview">개요</a><a href="#screens">화면</a><a href="#decisions">디자인 결정</a><a href="#data">데이터</a><a href="#troubles">문제 해결</a><a href="#collab">협업</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <div class="hero-text">
+      <p class="kicker">SSAFY 관통 프로젝트 · 2인 팀 · UI/UX 담당</p>
+      <h1>IT 제품 분석과<br>리뷰 커뮤니티</h1>
+      <p class="lead">IT 제품 10,000건을 둘러보고 분류별로 비교하며 리뷰를 남길 수 있습니다.</p>
+      <dl class="facts">
+        <div><dt>데이터</dt><dd><span class="num">10,000</span>건, 16개 분류</dd></div>
+        <div><dt>화면</dt><dd><span class="num">7</span>개 경로</dd></div>
+        <div><dt>내 commit</dt><dd><span class="num">34</span> / 45</dd></div>
+        <div><dt>MR merge</dt><dd><span class="num">7</span>번</dd></div>
+      </dl>
+    </div>
+    <figure class="hero-shot">
+      <div class="well"><img src="assets/01-landing.jpg" alt="메인 화면"></div>
+      <figcaption>메인 화면. 분류별 평균 가격을 측정창 안의 막대와 눈금자로 보여 준다</figcaption>
+    </figure>
+  </section>
+
+  <section id="overview" class="wrap sec">
+    <h2>개요</h2>
+    <div class="cols">
+      <p class="body">Vue 3를 배운 지 얼마 되지 않았을 때, 저는 2인 팀에서 IT 제품 탐색 서비스의 UI/UX를 맡았습니다. 제품을 검색해 상세 정보를 확인하고 리뷰를 남길 수 있으며, 대시보드에서는 분류별 가격과 출시 연도별 성능을 차트로 살펴볼 수 있습니다.</p>
+      <div>
+        <h3 class="sub">제가 맡은 일</h3>
+        <ul class="role"><li>메인 페이지와 네비게이션 바를 만들었습니다.</li><li>다크 테마의 공통 스타일과 제품 카드 디자인을 작업했습니다.</li><li>제품 목록에 분류 필터, 검색, 정렬, 24개씩 보는 페이지네이션을 구현했습니다.</li><li>필터 조건을 URL 쿼리에 저장해 새로고침해도 유지되도록 했습니다.</li><li>제품 상세 화면을 만들었습니다.</li><li>README를 작성하고 실행 화면을 캡처했습니다.</li></ul>
+        <h3 class="sub">사용한 기술</h3>
+        <ul class="stack"><li>Vue 3</li><li>Vue Router</li><li>Vite</li><li>Axios</li><li>Chart.js</li><li>vue-chartjs</li><li>ECharts</li><li>localStorage</li></ul>
+      </div>
+    </div>
+    <figure class="diagram"><img src="assets/flow.svg" alt="데이터 흐름: JSONL 파일에서 App.vue, preprocess.js를 거쳐 각 화면으로"><figcaption>데이터가 화면까지 오는 길</figcaption></figure>
+  </section>
+
+  <section id="screens" class="wrap sec">
+    <h2>화면</h2>
+    <div class="shots"><figure class="shot"><div class="well"><img src="assets/02-items.jpg" alt="제품 목록 화면" loading="lazy"></div><figcaption><span>제품 목록</span>분류 칩 필터, 검색, 정렬, 24개씩 페이지</figcaption></figure><figure class="shot"><div class="well"><img src="assets/03-item-detail.jpg" alt="제품 상세 화면" loading="lazy"></div><figcaption><span>제품 상세</span>같은 분류 안에서 가격·성능·평점 위치</figcaption></figure><figure class="shot"><div class="well"><img src="assets/04-insights.jpg" alt="대시보드 화면" loading="lazy"></div><figcaption><span>대시보드</span>분류별 비교, 가격과 평점, 연도별 성능</figcaption></figure><figure class="shot"><div class="well"><img src="assets/07-posts.jpg" alt="리뷰 목록 화면" loading="lazy"></div><figcaption><span>리뷰 목록</span>분류 태그와 제품 이름을 함께 표시</figcaption></figure><figure class="shot"><div class="well"><img src="assets/05-post-write.jpg" alt="리뷰 쓰기 화면" loading="lazy"></div><figcaption><span>리뷰 쓰기</span>제품을 보면서 제목과 내용 입력</figcaption></figure><figure class="shot"><div class="well"><img src="assets/06-post-detail.jpg" alt="리뷰 상세와 댓글 화면" loading="lazy"></div><figcaption><span>리뷰 상세와 댓글</span>리뷰마다 댓글이 따로 붙음</figcaption></figure></div>
+  </section>
+
+  <section id="decisions" class="wrap sec">
+    <h2>디자인 결정</h2>
+    <p class="body narrow">코드에 바로 넣기 전에 시안 이미지를 먼저 만들어 비교하고 골랐습니다. 아래는 그중 세 가지입니다.</p>
+    
+    <article class="decision">
+      <div class="dec-text">
+        <h3>분류 구별</h3>
+        <dl>
+          <dt>문제</dt><dd>제품 목록에서 분류가 글자로만 표시돼 목록을 훑을 때 분류를 구별하기 어려웠습니다.</dd>
+          <dt>비교한 시안</dt><dd>분류마다 벡터 아이콘을 붙인 시안, 아이콘에 서로 다른 색을 준 시안, 타일에만 옅은 색을 넣은 시안을 비교했습니다.</dd>
+          <dt>고른 것</dt><dd>팀원과 이야기한 뒤 아이콘을 덜어내고, 16개 분류를 비슷한 것끼리 다섯 묶음으로 나눠 태그 글자와 옅은 배경에 색을 적용했습니다. 분류마다 색을 주면 목록이 산만해 보여 다섯 색으로 줄였습니다.</dd>
+        </dl>
+      </div>
+      <div class="dec-figs n3"><figure class="dec-fig"><div class="well"><img src="assets/mock-a.jpg" alt="시안: 분류마다 작은 아이콘" loading="lazy"></div><figcaption>시안: 분류마다 작은 아이콘</figcaption></figure><figure class="dec-fig"><div class="well"><img src="assets/mock-c3.jpg" alt="시안: 묶음 색과 아이콘 타일" loading="lazy"></div><figcaption>시안: 묶음 색과 아이콘 타일</figcaption></figure><figure class="dec-fig chosen"><div class="well"><img src="assets/groups.svg" alt="선택: 아이콘 없이 다섯 묶음 색 태그" loading="lazy"></div><figcaption>선택: 아이콘 없이 다섯 묶음 색 태그</figcaption></figure></div>
+    </article>
+    <article class="decision">
+      <div class="dec-text">
+        <h3>차트 상자</h3>
+        <dl>
+          <dt>문제</dt><dd>차트 상자에 글래스모피즘을 적용해 봤지만, 시안을 보니 효과가 어색하게 느껴졌습니다.</dd>
+          <dt>비교한 시안</dt><dd>카드 안에 한 단계 어두운 칸을 둔 시안, 격자선을 짧고 긴 눈금으로 바꾼 시안, 두 방식을 합친 시안을 비교했습니다.</dd>
+          <dt>고른 것</dt><dd>어두운 칸과 눈금을 함께 쓰는 시안을 골랐습니다. 페이지, 카드, 차트 칸의 밝기 차이만으로 영역을 구분할 수 있었고, 이후 원래 있던 100만 원 세로선을 다시 넣었습니다.</dd>
+        </dl>
+      </div>
+      <div class="dec-figs n3"><figure class="dec-fig"><div class="well"><img src="assets/mock-g3.jpg" alt="시안: 흔히 보는 유리 효과" loading="lazy"></div><figcaption>시안: 흔히 보는 유리 효과</figcaption></figure><figure class="dec-fig"><div class="well"><img src="assets/mock-g2.jpg" alt="시안: 은은한 유리 효과" loading="lazy"></div><figcaption>시안: 은은한 유리 효과</figcaption></figure><figure class="dec-fig chosen"><div class="well"><img src="assets/surface-c.jpg" alt="선택: 측정창과 눈금자" loading="lazy"></div><figcaption>선택: 측정창과 눈금자</figcaption></figure></div>
+    </article>
+    <article class="decision">
+      <div class="dec-text">
+        <h3>화면 통일</h3>
+        <dl>
+          <dt>문제</dt><dd>메인 차트의 상자를 바꾼 뒤 대시보드 차트와 모양이 달라졌고, 리뷰 목록에는 다른 화면에서 쓰던 분류 태그 색이 빠져 있었습니다.</dd>
+          <dt>비교한 시안</dt><dd>메인에 적용한 차트 상자와 대시보드의 기존 상자를 비교하고, 리뷰 목록의 태그를 제품 상세의 태그와 대조했습니다.</dd>
+          <dt>고른 것</dt><dd>화면을 옮겨도 같은 방식으로 읽을 수 있도록 대시보드에 메인과 같은 차트 상자를 적용했습니다. 리뷰 목록에도 다른 화면과 같은 분류 태그 색을 적용했습니다.</dd>
+        </dl>
+      </div>
+      <div class="dec-figs n2"><figure class="dec-fig chosen"><div class="well"><img src="assets/04-insights.jpg" alt="대시보드 차트도 같은 측정창으로" loading="lazy"></div><figcaption>대시보드 차트도 같은 측정창으로</figcaption></figure><figure class="dec-fig chosen"><div class="well"><img src="assets/07-posts.jpg" alt="리뷰 목록 태그에도 묶음 색" loading="lazy"></div><figcaption>리뷰 목록 태그에도 묶음 색</figcaption></figure></div>
+    </article>
+  </section>
+
+  <section id="data" class="wrap sec">
+    <h2>데이터를 보며 배운 것</h2>
+    <div class="cols">
+      <p class="body">산점도에서 평점이 10점인 제품이 31.9%를 차지하는 것을 보고 원본을 확인했습니다. 원본에는 9.5점에서 9.99점 사이의 값이 하나도 없어서, 평점이 10점에 몰린 모습도 그대로 보여 주었습니다. 분류별 가격을 비교할 때는 유난히 비싼 제품의 영향을 줄이기 위해 중앙값을 쓰는 이유를 배웠습니다.</p>
+      <dl class="figures">
+        <div><dt>평점 10.0인 제품</dt><dd><span class="num">31.9</span>%</dd></div>
+        <div><dt>가격 중앙값 차이 (카메라 대 스마트홈)</dt><dd>약 <span class="num">35</span>배</dd></div>
+        <div><dt>가격과 평점의 상관계수</dt><dd><span class="num">0.03</span> <small>10.0만 있는 두 분류를 빼면 0.18</small></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="troubles" class="wrap sec">
+    <h2>겪은 문제와 해결</h2>
+    <ul class="troubles"><li><p class="t-problem">브랜치를 바꾼 뒤에도 Vite 개발 서버가 이전 코드를 보여 줬습니다.</p><p class="t-fix">Vite 개발 서버를 다시 시작해 바꾼 브랜치의 화면을 확인했습니다.</p></li><li><p class="t-problem">두 디자인 브랜치에서 같은 main.css를 수정해 합칠 때 충돌이 예상됐습니다.</p><p class="t-fix">한 브랜치를 다른 브랜치 위로 리베이스하고 양쪽에서 수정한 CSS 블록을 모두 남겼습니다.</p></li><li><p class="t-problem">모바일 화면에서 차트 눈금의 숫자가 겹쳤습니다.</p><p class="t-fix">좁은 화면에서 눈금 숫자를 하나씩 건너뛰어 표시했습니다.</p></li><li><p class="t-problem">처음에는 수정한 코드를 언제 푸시해야 하고 MR은 왜 여는지 몰랐습니다.</p><p class="t-fix">작업 브랜치에서 수정한 뒤 푸시하고, GitLab에서 MR을 열어 master에 병합하는 흐름을 익혔습니다.</p></li></ul>
+  </section>
+
+  <section id="collab" class="wrap sec">
+    <h2>협업</h2>
+    <p class="body narrow">저는 UI/UX를 맡았고, 팀원은 데이터 전처리와 대시보드 차트, 게시글 기능을 맡았습니다. 파일마다 담당자를 정하고, 동작하는 기능 단위로 커밋을 나누어 메시지에 요구사항 번호를 적기로 했습니다. GitLab의 master 기준 커밋은 총 45개로 제가 34개, 팀원이 11개를 남겼으며, MR을 통한 병합은 7번이었습니다.</p>
+    <figure class="diagram"><img src="assets/branches.svg" alt="master에서 갈라졌다 합쳐진 branch 7개"><figcaption>master에 MR로 합친 branch 순서</figcaption></figure>
+  </section>
+
+  <section class="wrap sec last">
+    <h2>배운 점</h2>
+    <p class="body narrow">저는 코드에 바로 적용하기 전에 시안 이미지를 만들어 두면 팀원과 선택 이유를 이야기하기 쉽다는 걸 배웠습니다. 메인 차트를 바꾸고 리뷰 목록의 태그를 고치면서 같은 요소가 쓰이는 다른 화면도 함께 확인하는 습관이 필요하다고 느꼈습니다. 제품 목록을 만들면서 새로고침 뒤에도 필터가 유지되는지, 좁은 화면에서도 차트 숫자를 읽을 수 있는지처럼 실제로 쓰는 상황을 살펴보게 됐습니다.</p>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p>천원정 · 2026 · Vue 3 SSAFY 관통 프로젝트</p>
+</footer>
+</body>
+</html>

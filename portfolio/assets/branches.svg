@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" role="img" aria-label="master와 작업 브랜치 7개의 병합 순서" font-family="'Asta Sans', 'Pretendard', sans-serif">
+  <rect x="0" y="0" width="960" height="360" rx="12" fill="#121214"/>
+  <rect x="20" y="20" width="920" height="320" rx="12" fill="#18181b" stroke="#ececf0" stroke-opacity="0.1" stroke-width="1"/>
+  <path d="M40 180H920" fill="none" stroke="#a6a6ae" stroke-width="1.5"/>
+  <g fill="none" stroke="#f0a63a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M90 180C107 180 104 106 123 106H151C170 106 167 180 184 180"/>
+    <path d="M328 180C345 180 342 106 361 106H389C408 106 405 180 422 180"/>
+    <path d="M447 180C464 180 461 254 480 254H508C527 254 524 180 541 180"/>
+    <path d="M566 180C583 180 580 106 599 106H627C646 106 643 180 660 180"/>
+    <path d="M685 180C702 180 699 254 718 254H746C765 254 762 180 779 180"/>
+    <path d="M804 180C821 180 818 106 837 106H865C884 106 881 180 898 180"/>
+  </g>
+  <path d="M209 180C226 180 223 254 242 254H270C289 254 286 180 303 180" fill="none" stroke="#a6a6ae" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#f0a63a" font-size="14" font-weight="500" text-anchor="middle">
+    <text x="137" y="92">feature/landing-ui</text>
+    <text x="375" y="92">feature/items-ui</text>
+    <text x="494" y="277">feature/chart-surface</text>
+    <text x="613" y="92">feature/dashboard-surface</text>
+    <text x="732" y="277">feature/post-tags</text>
+    <text x="851" y="92">docs/readme</text>
+  </g>
+  <text x="256" y="277" text-anchor="middle" fill="#a6a6ae" font-size="14" font-weight="500">feature/data-state</text>
+  <text x="40" y="165" fill="#ececf0" font-size="14" font-weight="500">master</text>
+  <text x="920" y="320" text-anchor="end" fill="#a6a6ae" font-size="14" font-weight="400">commit 45개 · MR merge 7번</text>
+</svg>
