@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IT 제품 분석과 리뷰 커뮤니티</title>
+    <script>
+      // 404.html이 넘긴 원래 경로(?p=)를 주소창에 되돌려 놓아, 라우터가 그 화면을 연다
+      (function () {
+        var m = window.location.search.match(/[?&]p=([^&]*)/);
+        if (m) history.replaceState(null, '', '/ssafy-it-product-review/app/' + decodeURIComponent(m[1]));
+      })();
+    </script>
+    <script type="module" crossorigin src="/ssafy-it-product-review/app/assets/index-Bgevtk60.js"></script>
+    <link rel="stylesheet" crossorigin href="/ssafy-it-product-review/app/assets/index-D6VDyPCn.css">
+  </head>
+  <body>
+    <div id="app"></div>
+
+  </body>
+</html>

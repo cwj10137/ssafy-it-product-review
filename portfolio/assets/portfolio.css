@@ -58,6 +58,12 @@ h1 { margin: 0; font-size: 44px; line-height: 1.25; font-weight: 500; letter-spa
 .facts dt, .figures dt { color: var(--muted); font-size: 13px; }
 .facts dd, .figures dd { margin: 2px 0 0; color: var(--text-2); font-size: 15px; }
 .facts .num, .figures .num { color: var(--text); font-size: 24px; font-weight: 500; margin-right: 2px; }
+/* 배포된 실제 사이트로 가는 단추: 주 동작 하나만 호박색 */
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.btn { display: inline-flex; align-items: center; height: 44px; padding: 0 20px; border: 1px solid var(--line-strong); border-radius: 10px; color: var(--text); font-size: 15px; font-weight: 500; text-decoration: none; transition: background-color 150ms, border-color 150ms; }
+.btn:hover { background: var(--raised); }
+.btn.primary { border-color: var(--accent); background: var(--accent); color: #17120a; }
+.btn.primary:hover { background: #f4b55c; border-color: #f4b55c; }
 .hero-shot { margin: 0; padding: 16px; border-radius: 16px; background: var(--surface); }
 .hero-shot figcaption, .shot figcaption, .diagram figcaption, .dec-fig figcaption { margin-top: 12px; color: var(--muted); font-size: 13px; }
 .hero-shot figcaption { padding: 0 4px; }
